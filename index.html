@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bosco Xu — Portfolio (Clean)</title>
+<style>
+  :root {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-tint: #F3F1EC;
+    --border: #E4E2DC;
+    --border-strong: #D0CCC2;
+    --ink: #1E242B;
+    --ink-soft: #4A525A;
+    --ink-muted: #6C747C;
+    --forest: #1E4D45;
+    --forest-soft: #E8F0EE;
+    --teal: #2A5C6A;
+    --teal-soft: #EBF1F3;
+    --terracotta: #8E4A3E;
+    --ochre: #B5843F;
+    --slate: #6C7A82;
+    --stone: #D9D4C8;
+    --serif: Georgia, "Times New Roman", Times, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Masthead */
+  header.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #F8F7F4;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 60px;
+  }
+
+  .wordmark {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav.topnav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  nav.topnav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.topnav a:hover {
+    color: var(--forest);
+    border-bottom-color: var(--forest);
+  }
+
+  /* Hero */
+  section.hero {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+    margin-bottom: 14px;
+  }
+
+  h1.hero-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  p.hero-lead {
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+  }
+
+  .skill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .skill-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+
+  .index-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    gap: 16px;
+  }
+
+  .index-item {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    padding-right: 12px;
+  }
+
+  .index-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+
+  .index-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .index-desc {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  /* Sections */
+  section.folio-section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 28px;
+    align-items: baseline;
+    margin-bottom: 30px;
+  }
+
+  .section-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--forest);
+  }
+
+  h2.section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  p.section-sub {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px 26px 22px;
+    margin-bottom: 24px;
+  }
+
+  .card:last-child {
+    margin-bottom: 0;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-meta .file-ref {
+    color: var(--ink-muted);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 11px;
+  }
+
+  h3.card-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.28;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+
+  .figure-frame {
+    background: #FCFCFA;
+    border: 1px solid var(--border);
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .figure-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .card-caption {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-top: 14px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .grid-2 .card,
+  .grid-3 .card {
+    margin-bottom: 0;
+  }
+
+  /* Palette swatches */
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .swatch {
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .swatch-chip {
+    height: 60px;
+    width: 100%;
+  }
+
+  .swatch-info {
+    padding: 8px 9px;
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .swatch-hex {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    margin: 2px 0;
+  }
+
+  .swatch-role {
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.3;
+  }
+
+  /* Template Kit Cards */
+  .kit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .kit-ext {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--forest);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .kit-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .kit-file {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: var(--surface-tint);
+    padding: 3px 7px;
+    display: inline-block;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .kit-body {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* Footer */
+  footer.site-footer {
+    padding: 36px 0 48px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink);
+    margin-right: 10px;
+  }
+
+  .footer-contact a {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--forest);
+    text-decoration: none;
+    border-bottom: 1px solid var(--forest);
+    padding-bottom: 1px;
+  }
+
+  .footer-contact a:hover {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+
+  @media (max-width: 860px) {
+    .section-head {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .index-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-2,
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+    .swatch-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .wrap {
+      padding: 0 18px;
+    }
+    nav.topnav {
+      gap: 14px;
+    }
+    .swatch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="#top">Bosco Xu</a>
+    <nav class="topnav" aria-label="Portfolio sections">
+      <a href="#figures">01 Figures</a>
+      <a href="#diagrams">02 Diagrams</a>
+      <a href="#templates">03 Templates</a>
+      <a href="#esg">04 ESG &amp; Carbon</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-kicker">Scientific Visualization &amp; Carbon Analytics</div>
+      <h1 class="hero-title">Bosco Xu</h1>
+      <p class="hero-lead">
+        Designing publication-ready scientific figures, reproducible Python/Matplotlib workflows, clear system architecture diagrams, and structured public-data carbon disclosure analyses.
+      </p>
+      <div class="skill-row">
+        <span class="skill-tag">Bilingual (EN / ZH)</span>
+        <span class="skill-tag">Python / Matplotlib</span>
+        <span class="skill-tag">LaTeX</span>
+        <span class="skill-tag">ESG &amp; Carbon Analytics</span>
+      </div>
+      <div class="index-strip">
+        <a class="index-item" href="#figures">
+          <div class="index-num">01</div>
+          <div class="index-label">Scientific Charts</div>
+          <div class="index-desc">Despined plots &amp; multi-panel layouts</div>
+        </a>
+        <a class="index-item" href="#diagrams">
+          <div class="index-num">02</div>
+          <div class="index-label">System Diagrams</div>
+          <div class="index-desc">Control loops &amp; data pipelines</div>
+        </a>
+        <a class="index-item" href="#templates">
+          <div class="index-num">03</div>
+          <div class="index-label">Palettes &amp; Kits</div>
+          <div class="index-desc">Colorblind-safe ramps &amp; style files</div>
+        </a>
+        <a class="index-item" href="#esg">
+          <div class="index-num">04</div>
+          <div class="index-label">ESG &amp; Carbon</div>
+          <div class="index-desc">Disclosure &amp; abatement briefs</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="figures" class="folio-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Section 01 · Scientific Charts</div>
+        <div>
+          <h2 class="section-title">Publication-Ready Figure Design</h2>
+          <p class="section-sub">Clean visual hierarchy built for peer-reviewed environmental and engineering manuscripts: even tick intervals, minimal chrome, direct labels, and print-safe contrast.</p>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-meta">
+          <span>FIG. 01A · Spreadsheet to Journal Standard</span>
+          <span class="file-ref">assets/excel-to-sci-before-after.svg</span>
+        </div>
+        <h3 class="card-title">Before / After: Default Spreadsheet Chart vs. Despined Publication Plot</h3>
+        <div class="figure-frame">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="880" height="330" role="img" aria-labelledby="fig01a-title">
+            <title id="fig01a-title">Comparison of default Excel spreadsheet chart and despined Matplotlib publication plot</title>
+            <rect x="0" y="0" width="880" height="330" fill="#FCFCFA"/>
+
+            <rect x="14" y="14" width="398" height="302" fill="#FFFFFF" stroke="#D0CCC2" stroke-width="1"/>
+            <rect x="14" y="14" width="398" height="28" fill="#F2F0EA"/>
+            <line x1="14" y1="42" x2="412" y2="42" stroke="#D0CCC2" stroke-width="1"/>
+            <text x="26" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8" fill="#8E4A3E" font-weight="600">BEFORE · DEFAULT SPREADSHEET</text>
+
+            <rect x="30" y="54" width="366" height="248" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+            <text x="213" y="74" text-anchor="middle" font-family="Calibri, Arial, sans-serif" font-size="14" font-weight="700" fill="#333333">Monthly Removal Rate</text>
+
+            <rect x="74" y="88" width="300" height="168" fill="#FFFFFF" stroke="#595959" stroke-width="1"/>
+
+            <line x1="74" y1="88" x2="374" y2="88" stroke="#C7C7C7" stroke-width="0.9"/>
+            <line x1="74" y1="130" x2="374" y2="130" stroke="#C7C7C7" stroke-width="0.9"/>
+            <line x1="74" y1="172" x2="374" y2="172" stroke="#C7C7C7" stroke-width="0.9"/>
+            <line x1="74" y1="214" x2="374" y2="214" stroke="#C7C7C7" stroke-width="0.9"/>
+            <line x1="74" y1="256" x2="374" y2="256" stroke="#C7C7C7" stroke-width="0.9"/>
+
+            <line x1="124" y1="88" x2="124" y2="256" stroke="#D6D6D6" stroke-width="0.8"/>
+            <line x1="174" y1="88" x2="174" y2="256" stroke="#D6D6D6" stroke-width="0.8"/>
+            <line x1="224" y1="88" x2="224" y2="256" stroke="#D6D6D6" stroke-width="0.8"/>
+            <line x1="274" y1="88" x2="274" y2="256" stroke="#D6D6D6" stroke-width="0.8"/>
+            <line x1="324" y1="88" x2="324" y2="256" stroke="#D6D6D6" stroke-width="0.8"/>
+
+            <text x="66" y="92" text-anchor="end" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#444444">100</text>
+            <text x="66" y="134" text-anchor="end" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#444444">75</text>
+            <text x="66" y="176" text-anchor="end" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#444444">50</text>
+            <text x="66" y="218" text-anchor="end" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#444444">25</text>
+            <text x="66" y="260" text-anchor="end" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#444444">0</text>
+
+            <rect x="86" y="182" width="26" height="74" fill="#4472C4"/>
+            <rect x="136" y="155" width="26" height="101" fill="#4472C4"/>
+            <rect x="186" y="138" width="26" height="118" fill="#4472C4"/>
+            <rect x="236" y="128" width="26" height="128" fill="#4472C4"/>
+            <rect x="286" y="118" width="26" height="138" fill="#4472C4"/>
+            <rect x="336" y="111" width="26" height="145" fill="#4472C4"/>
+
+            <polyline points="99,138 149,138 199,130 249,130 299,122 349,122" fill="none" stroke="#ED7D31" stroke-width="2.2"/>
+            <circle cx="99" cy="138" r="3.4" fill="#ED7D31"/>
+            <circle cx="149" cy="138" r="3.4" fill="#ED7D31"/>
+            <circle cx="199" cy="130" r="3.4" fill="#ED7D31"/>
+            <circle cx="249" cy="130" r="3.4" fill="#ED7D31"/>
+            <circle cx="299" cy="122" r="3.4" fill="#ED7D31"/>
+            <circle cx="349" cy="122" r="3.4" fill="#ED7D31"/>
+
+            <g font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#444444">
+              <text x="99" y="272" text-anchor="end" transform="rotate(-38 99 272)">Jan</text>
+              <text x="149" y="272" text-anchor="end" transform="rotate(-38 149 272)">Feb</text>
+              <text x="199" y="272" text-anchor="end" transform="rotate(-38 199 272)">Mar</text>
+              <text x="249" y="272" text-anchor="end" transform="rotate(-38 249 272)">Apr</text>
+              <text x="299" y="272" text-anchor="end" transform="rotate(-38 299 272)">May</text>
+              <text x="349" y="272" text-anchor="end" transform="rotate(-38 349 272)">Jun</text>
+            </g>
+
+            <rect x="266" y="96" width="101" height="39" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="0.9"/>
+            <rect x="275" y="104" width="11" height="7" fill="#4472C4"/>
+            <text x="292" y="111" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Removal (%)</text>
+            <line x1="274" y1="124" x2="287" y2="124" stroke="#ED7D31" stroke-width="2"/>
+            <circle cx="280.5" cy="124" r="2.5" fill="#ED7D31"/>
+            <text x="292" y="128" font-family="Calibri, Arial, sans-serif" font-size="10.5" fill="#333333">Target (%)</text>
+
+            <line x1="425" y1="165" x2="447" y2="165" stroke="#1E4D45" stroke-width="2"/>
+            <polygon points="445,159 456,165 445,171" fill="#1E4D45"/>
+
+            <rect x="468" y="14" width="398" height="302" fill="#FFFFFF" stroke="#E4E2DC" stroke-width="1"/>
+            <rect x="468" y="14" width="398" height="28" fill="#F2F0EA"/>
+            <line x1="468" y1="42" x2="866" y2="42" stroke="#E4E2DC" stroke-width="1"/>
+            <text x="480" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.8" fill="#1E4D45" font-weight="600">AFTER · PUBLICATION-READY MATPLOTLIB</text>
+
+            <text x="536" y="70" font-family="Georgia, Times New Roman, serif" font-size="13.5" fill="#1E242B">Pilot Reactor Effluent TN</text>
+            <text x="536" y="84" font-family="Arial, sans-serif" font-size="10.5" fill="#6C747C">Monthly mean with 95% confidence band (n = 6)</text>
+
+            <line x1="536" y1="100" x2="788" y2="100" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="536" y1="138" x2="788" y2="138" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="536" y1="176" x2="788" y2="176" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="536" y1="214" x2="788" y2="214" stroke="#EFECE5" stroke-width="0.9"/>
+
+            <line x1="536" y1="176" x2="788" y2="176" stroke="#8E4A3E" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="794" y="179" font-family="Arial, sans-serif" font-size="9.5" fill="#8E4A3E">Limit 10</text>
+
+            <line x1="536" y1="100" x2="536" y2="252" stroke="#1E242B" stroke-width="1.1"/>
+            <line x1="536" y1="252" x2="788" y2="252" stroke="#1E242B" stroke-width="1.1"/>
+
+            <line x1="531" y1="100" x2="536" y2="100" stroke="#1E242B" stroke-width="1"/>
+            <line x1="531" y1="138" x2="536" y2="138" stroke="#1E242B" stroke-width="1"/>
+            <line x1="531" y1="176" x2="536" y2="176" stroke="#1E242B" stroke-width="1"/>
+            <line x1="531" y1="214" x2="536" y2="214" stroke="#1E242B" stroke-width="1"/>
+            <line x1="531" y1="252" x2="536" y2="252" stroke="#1E242B" stroke-width="1"/>
+
+            <text x="527" y="103" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#3A424A">20</text>
+            <text x="527" y="141" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#3A424A">15</text>
+            <text x="527" y="179" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#3A424A">10</text>
+            <text x="527" y="217" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#3A424A">5</text>
+            <text x="527" y="255" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#3A424A">0</text>
+
+            <text x="498" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1E242B" transform="rotate(-90 498 176)">Effluent TN (mg L⁻¹)</text>
+
+            <polygon points="552,120 598,139 644,158 690,171 736,181 782,185 782,201 736,197 690,189 644,175 598,156 552,138" fill="#1E4D45" fill-opacity="0.14"/>
+
+            <polyline points="552,123 598,127 644,132 690,136 736,139 782,141" fill="none" stroke="#2A5C6A" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <circle cx="552" cy="123" r="3" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.5"/>
+            <circle cx="598" cy="127" r="3" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.5"/>
+            <circle cx="644" cy="132" r="3" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.5"/>
+            <circle cx="690" cy="136" r="3" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.5"/>
+            <circle cx="736" cy="139" r="3" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.5"/>
+            <circle cx="782" cy="141" r="3" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.5"/>
+
+            <polyline points="552,129 598,147 644,166 690,179 736,190 782,193" fill="none" stroke="#1E4D45" stroke-width="2.1"/>
+            <circle cx="552" cy="129" r="3.2" fill="#1E4D45"/>
+            <circle cx="598" cy="147" r="3.2" fill="#1E4D45"/>
+            <circle cx="644" cy="166" r="3.2" fill="#1E4D45"/>
+            <circle cx="690" cy="179" r="3.2" fill="#1E4D45"/>
+            <circle cx="736" cy="190" r="3.2" fill="#1E4D45"/>
+            <circle cx="782" cy="193" r="3.2" fill="#1E4D45"/>
+
+            <text x="794" y="144" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2A5C6A">Baseline</text>
+            <text x="794" y="196" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1E4D45">Adaptive</text>
+
+            <line x1="552" y1="252" x2="552" y2="257" stroke="#1E242B" stroke-width="1"/>
+            <line x1="598" y1="252" x2="598" y2="257" stroke="#1E242B" stroke-width="1"/>
+            <line x1="644" y1="252" x2="644" y2="257" stroke="#1E242B" stroke-width="1"/>
+            <line x1="690" y1="252" x2="690" y2="257" stroke="#1E242B" stroke-width="1"/>
+            <line x1="736" y1="252" x2="736" y2="257" stroke="#1E242B" stroke-width="1"/>
+            <line x1="782" y1="252" x2="782" y2="257" stroke="#1E242B" stroke-width="1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10.5" fill="#3A424A" text-anchor="middle">
+              <text x="552" y="271">Jan</text>
+              <text x="598" y="271">Feb</text>
+              <text x="644" y="271">Mar</text>
+              <text x="690" y="271">Apr</text>
+              <text x="736" y="271">May</text>
+              <text x="782" y="271">Jun</text>
+            </g>
+            <text x="667" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#1E242B">Sampling Month (2025)</text>
+          </svg>
+        </div>
+        <p class="card-caption">Synthetic demo series showing Matplotlib styling changes: top/right spine removal, evenly spaced outward ticks, direct end-of-line labels, a muted limit line, and a colorblind-safe forest/teal hierarchy.</p>
+        <div class="tag-row">
+          <span class="pill">Matplotlib .mplstyle</span>
+          <span class="pill">Direct Labels</span>
+          <span class="pill">Vector Export</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <span>FIG. 01B · Multi-Panel Journal Layout</span>
+          <span class="file-ref">assets/multipanel-journal-grid.svg</span>
+        </div>
+        <h3 class="card-title">Multi-Panel (a)–(d) Journal Figure Architecture</h3>
+        <div class="figure-frame">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-labelledby="fig01b-title">
+            <title id="fig01b-title">Four-panel environmental engineering journal figure with unified top legend</title>
+            <rect x="0" y="0" width="880" height="430" fill="#FCFCFA"/>
+
+            <rect x="24" y="14" width="832" height="34" fill="#F4F2EC" stroke="#E4E2DC" stroke-width="1"/>
+            <line x1="210" y1="31" x2="238" y2="31" stroke="#1E4D45" stroke-width="2.2"/>
+            <text x="246" y="35" font-family="Arial, sans-serif" font-size="11.5" fill="#1E242B">Adaptive</text>
+
+            <line x1="340" y1="31" x2="368" y2="31" stroke="#2A5C6A" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <text x="376" y="35" font-family="Arial, sans-serif" font-size="11.5" fill="#1E242B">Control</text>
+
+            <rect x="464" y="25" width="16" height="12" fill="#ECE5D8" stroke="#C5B9A5" stroke-width="0.9"/>
+            <text x="488" y="35" font-family="Arial, sans-serif" font-size="11.5" fill="#1E242B">Storm Window</text>
+
+            <rect x="610" y="25" width="14" height="12" fill="#7C878E"/>
+            <text x="632" y="35" font-family="Arial, sans-serif" font-size="11.5" fill="#1E242B">Baseline</text>
+
+            <text x="32" y="75" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="#1E242B">(a)</text>
+            <text x="58" y="75" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#1E242B">Dissolved Oxygen Trajectory</text>
+
+            <rect x="192" y="88" width="66" height="104" fill="#ECE5D8"/>
+            <line x1="68" y1="88" x2="412" y2="88" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="68" y1="114" x2="412" y2="114" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="68" y1="140" x2="412" y2="140" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="68" y1="166" x2="412" y2="166" stroke="#EFECE5" stroke-width="0.9"/>
+
+            <line x1="68" y1="88" x2="68" y2="192" stroke="#1E242B" stroke-width="1.1"/>
+            <line x1="68" y1="192" x2="412" y2="192" stroke="#1E242B" stroke-width="1.1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="end">
+              <text x="60" y="91">4</text>
+              <text x="60" y="117">3</text>
+              <text x="60" y="143">2</text>
+              <text x="60" y="169">1</text>
+              <text x="60" y="195">0</text>
+            </g>
+            <text x="36" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B" transform="rotate(-90 36 140)">DO (mg L⁻¹)</text>
+
+            <path d="M 68,142 C 110,140 155,144 192,140 C 208,138 220,166 238,164 C 254,162 270,150 295,146 C 335,141 372,143 412,141" fill="none" stroke="#2A5C6A" stroke-width="1.7" stroke-dasharray="4,3"/>
+            <path d="M 68,140 C 115,137 158,138 192,137 C 208,136 220,146 236,144 C 254,142 272,138 300,136 C 340,134 374,135 412,134" fill="none" stroke="#1E4D45" stroke-width="2.1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="middle">
+              <text x="68" y="207">0</text>
+              <text x="137" y="207">2</text>
+              <text x="206" y="207">4</text>
+              <text x="275" y="207">6</text>
+              <text x="344" y="207">8</text>
+              <text x="412" y="207">10</text>
+            </g>
+            <text x="240" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Time (d)</text>
+
+            <text x="468" y="75" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="#1E242B">(b)</text>
+            <text x="494" y="75" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#1E242B">Aeration Energy by Scenario</text>
+
+            <line x1="510" y1="88" x2="852" y2="88" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="510" y1="122.7" x2="852" y2="122.7" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="510" y1="157.3" x2="852" y2="157.3" stroke="#EFECE5" stroke-width="0.9"/>
+
+            <line x1="510" y1="88" x2="510" y2="192" stroke="#1E242B" stroke-width="1.1"/>
+            <line x1="510" y1="192" x2="852" y2="192" stroke="#1E242B" stroke-width="1.1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="end">
+              <text x="502" y="91">0.6</text>
+              <text x="502" y="126">0.4</text>
+              <text x="502" y="161">0.2</text>
+              <text x="502" y="195">0.0</text>
+            </g>
+            <text x="470" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B" transform="rotate(-90 470 140)">Energy (kWh m⁻³)</text>
+
+            <rect x="542" y="128" width="28" height="64" fill="#7C878E"/>
+            <line x1="556" y1="121" x2="556" y2="135" stroke="#1E242B" stroke-width="1"/>
+            <rect x="574" y="140" width="28" height="52" fill="#1E4D45"/>
+            <line x1="588" y1="134" x2="588" y2="146" stroke="#1E242B" stroke-width="1"/>
+
+            <rect x="651" y="116" width="28" height="76" fill="#7C878E"/>
+            <line x1="665" y1="108" x2="665" y2="124" stroke="#1E242B" stroke-width="1"/>
+            <rect x="683" y="131" width="28" height="61" fill="#1E4D45"/>
+            <line x1="697" y1="125" x2="697" y2="137" stroke="#1E242B" stroke-width="1"/>
+
+            <rect x="760" y="106" width="28" height="86" fill="#7C878E"/>
+            <line x1="774" y1="98" x2="774" y2="114" stroke="#1E242B" stroke-width="1"/>
+            <rect x="792" y="125" width="28" height="67" fill="#1E4D45"/>
+            <line x1="806" y1="118" x2="806" y2="132" stroke="#1E242B" stroke-width="1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="middle">
+              <text x="572" y="207">Baseline</text>
+              <text x="681" y="207">Scenario 1</text>
+              <text x="790" y="207">Scenario 2</text>
+            </g>
+            <text x="681" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Operating Condition</text>
+
+            <text x="32" y="259" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="#1E242B">(c)</text>
+            <text x="58" y="259" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#1E242B">Residual Density (KDE)</text>
+
+            <line x1="68" y1="274" x2="412" y2="274" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="68" y1="308.7" x2="412" y2="308.7" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="68" y1="343.3" x2="412" y2="343.3" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="240" y1="274" x2="240" y2="378" stroke="#C7C2B6" stroke-width="1" stroke-dasharray="3,3"/>
+
+            <line x1="68" y1="274" x2="68" y2="378" stroke="#1E242B" stroke-width="1.1"/>
+            <line x1="68" y1="378" x2="412" y2="378" stroke="#1E242B" stroke-width="1.1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="end">
+              <text x="60" y="277">0.6</text>
+              <text x="60" y="312">0.4</text>
+              <text x="60" y="347">0.2</text>
+              <text x="60" y="381">0.0</text>
+            </g>
+            <text x="36" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B" transform="rotate(-90 36 326)">Density</text>
+
+            <path d="M 110,378 C 168,378 212,318 274,318 C 336,318 370,378 408,378 Z" fill="#2A5C6A" fill-opacity="0.16"/>
+            <path d="M 110,378 C 168,378 212,318 274,318 C 336,318 370,378 408,378" fill="none" stroke="#2A5C6A" stroke-width="1.7" stroke-dasharray="4,3"/>
+
+            <path d="M 88,378 C 145,378 182,290 232,290 C 282,290 322,378 376,378 Z" fill="#1E4D45" fill-opacity="0.20"/>
+            <path d="M 88,378 C 145,378 182,290 232,290 C 282,290 322,378 376,378" fill="none" stroke="#1E4D45" stroke-width="2"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="middle">
+              <text x="68" y="393">-2</text>
+              <text x="154" y="393">-1</text>
+              <text x="240" y="393">0</text>
+              <text x="326" y="393">1</text>
+              <text x="412" y="393">2</text>
+            </g>
+            <text x="240" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Residual (mg L⁻¹)</text>
+
+            <text x="468" y="259" font-family="Georgia, Times New Roman, serif" font-size="13.5" font-weight="700" fill="#1E242B">(d)</text>
+            <text x="494" y="259" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#1E242B">Monthly Delta vs. Baseline</text>
+
+            <line x1="510" y1="274" x2="852" y2="274" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="510" y1="294.8" x2="852" y2="294.8" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="510" y1="336.4" x2="852" y2="336.4" stroke="#EFECE5" stroke-width="0.9"/>
+            <line x1="510" y1="357.2" x2="852" y2="357.2" stroke="#EFECE5" stroke-width="0.9"/>
+
+            <line x1="510" y1="315.6" x2="852" y2="315.6" stroke="#6C747C" stroke-width="1" stroke-dasharray="4,3"/>
+
+            <line x1="510" y1="274" x2="510" y2="378" stroke="#1E242B" stroke-width="1.1"/>
+            <line x1="510" y1="378" x2="852" y2="378" stroke="#1E242B" stroke-width="1.1"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="end">
+              <text x="502" y="277">+10</text>
+              <text x="502" y="298">+5</text>
+              <text x="502" y="319">0</text>
+              <text x="502" y="340">-5</text>
+              <text x="502" y="361">-10</text>
+              <text x="502" y="381">-15</text>
+            </g>
+            <text x="470" y="326" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B" transform="rotate(-90 470 326)">Δ Energy (%)</text>
+
+            <rect x="524" y="315.6" width="22" height="33" fill="#1E4D45"/>
+            <rect x="566" y="315.6" width="22" height="46" fill="#1E4D45"/>
+            <rect x="608" y="302.6" width="22" height="13" fill="#8E4A3E"/>
+            <rect x="650" y="315.6" width="22" height="26" fill="#1E4D45"/>
+            <rect x="692" y="315.6" width="22" height="50" fill="#1E4D45"/>
+            <rect x="734" y="298.6" width="22" height="17" fill="#8E4A3E"/>
+            <rect x="776" y="315.6" width="22" height="38" fill="#1E4D45"/>
+            <rect x="818" y="315.6" width="22" height="29" fill="#1E4D45"/>
+
+            <g font-family="Arial, sans-serif" font-size="10" fill="#3A424A" text-anchor="middle">
+              <text x="535" y="393">Jan</text>
+              <text x="577" y="393">Feb</text>
+              <text x="619" y="393">Mar</text>
+              <text x="661" y="393">Apr</text>
+              <text x="703" y="393">May</text>
+              <text x="745" y="393">Jun</text>
+              <text x="787" y="393">Jul</text>
+              <text x="829" y="393">Aug</text>
+            </g>
+            <text x="681" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Calendar Month</text>
+          </svg>
+        </div>
+        <p class="card-caption">Synthetic demo layout demonstrating a symmetric 2×2 journal grid, unified top legend strip, consistent outward tick style, and paired panel indexing across time-series, grouped-bar, density, and diverging delta views.</p>
+        <div class="tag-row">
+          <span class="pill">Shared Legend</span>
+          <span class="pill">Subfigure Grid</span>
+          <span class="pill">Colorblind-Safe</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="diagrams" class="folio-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Section 02 · System Diagrams</div>
+        <div>
+          <h2 class="section-title">System Architecture &amp; Research Roadmaps</h2>
+          <p class="section-sub">Clean vector schematics built for manuscripts, slide decks, and technical appendices—using concise engineering labels and strict grid alignment.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-meta">
+            <span>FIG. 02A · Control Architecture</span>
+            <span class="file-ref">assets/control-qc-pipeline.svg</span>
+          </div>
+          <h3 class="card-title">Closed-Loop Monitoring &amp; QC Gate</h3>
+          <div class="figure-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img" aria-labelledby="fig02a-title">
+              <title id="fig02a-title">Four-stage sensor to audit log control loop architecture</title>
+              <rect x="0" y="0" width="520" height="220" fill="#FCFCFA"/>
+
+              <rect x="16" y="46" width="106" height="90" fill="#FFFFFF" stroke="#1E4D45" stroke-width="1.3"/>
+              <rect x="16" y="46" width="106" height="22" fill="#E8F0EE"/>
+              <text x="69" y="61" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1E4D45" font-weight="600">01 · INPUT</text>
+              <text x="69" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Sensor Layer</text>
+              <text x="69" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">DO · NH₄⁺ · Flow</text>
+              <text x="69" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6C747C">15 s interval</text>
+
+              <line x1="122" y1="91" x2="140" y2="91" stroke="#4A525A" stroke-width="1.3"/>
+              <polygon points="138,87 146,91 138,95" fill="#4A525A"/>
+
+              <rect x="146" y="46" width="106" height="90" fill="#FFFFFF" stroke="#2A5C6A" stroke-width="1.3"/>
+              <rect x="146" y="46" width="106" height="22" fill="#EBF1F3"/>
+              <text x="199" y="61" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#2A5C6A" font-weight="600">02 · VERIFY</text>
+              <text x="199" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">QC Gate</text>
+              <text x="199" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Range &amp; Drift</text>
+              <text x="199" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6C747C">flag / hold</text>
+
+              <line x1="252" y1="91" x2="270" y2="91" stroke="#4A525A" stroke-width="1.3"/>
+              <polygon points="268,87 276,91 268,95" fill="#4A525A"/>
+
+              <rect x="276" y="46" width="106" height="90" fill="#FFFFFF" stroke="#1E4D45" stroke-width="1.3"/>
+              <rect x="276" y="46" width="106" height="22" fill="#E8F0EE"/>
+              <text x="329" y="61" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#1E4D45" font-weight="600">03 · ACTUATE</text>
+              <text x="329" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Control Loop</text>
+              <text x="329" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">PID Setpoint</text>
+              <text x="329" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6C747C">valve trim</text>
+
+              <line x1="382" y1="91" x2="400" y2="91" stroke="#4A525A" stroke-width="1.3"/>
+              <polygon points="398,87 406,91 398,95" fill="#4A525A"/>
+
+              <rect x="406" y="46" width="98" height="90" fill="#FFFFFF" stroke="#6C7A82" stroke-width="1.3"/>
+              <rect x="406" y="46" width="98" height="22" fill="#F1F2F3"/>
+              <text x="455" y="61" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#4A525A" font-weight="600">04 · RECORD</text>
+              <text x="455" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Audit Log</text>
+              <text x="455" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Timestamped</text>
+              <text x="455" y="123" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6C747C">CSV / archive</text>
+
+              <path d="M 455,136 L 455,176 L 69,176 L 69,144" fill="none" stroke="#8E4A3E" stroke-width="1.2" stroke-dasharray="4,3"/>
+              <polygon points="65,146 69,137 73,146" fill="#8E4A3E"/>
+              <rect x="190" y="166" width="140" height="19" fill="#FCFCFA"/>
+              <text x="260" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#8E4A3E">Calibration &amp; Feedback</text>
+            </svg>
+          </div>
+          <p class="card-caption">Modular architecture showing automated sensor screening, bounded control execution, and persistent audit logging.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span>FIG. 02B · Research Workflow</span>
+            <span class="file-ref">assets/reproducible-roadmap.svg</span>
+          </div>
+          <h3 class="card-title">Data-to-Manuscript Build Pipeline</h3>
+          <div class="figure-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img" aria-labelledby="fig02b-title">
+              <title id="fig02b-title">Four-step reproducible data to manuscript pipeline</title>
+              <rect x="0" y="0" width="520" height="220" fill="#FCFCFA"/>
+
+              <line x1="65" y1="68" x2="455" y2="68" stroke="#D0CCC2" stroke-width="1.5"/>
+
+              <circle cx="65" cy="68" r="16" fill="#1E4D45"/>
+              <text x="65" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#FFFFFF" font-weight="600">01</text>
+              <text x="65" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Raw Data</text>
+              <text x="65" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">CSV / NetCDF</text>
+              <text x="65" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Schema check</text>
+
+              <circle cx="195" cy="68" r="16" fill="#2A5C6A"/>
+              <text x="195" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#FFFFFF" font-weight="600">02</text>
+              <text x="195" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Analysis</text>
+              <text x="195" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Python / pandas</text>
+              <text x="195" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Fixed seed</text>
+
+              <circle cx="325" cy="68" r="16" fill="#1E4D45"/>
+              <text x="325" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#FFFFFF" font-weight="600">03</text>
+              <text x="325" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Figures</text>
+              <text x="325" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Vector PDF / SVG</text>
+              <text x="325" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">300 dpi PNG</text>
+
+              <circle cx="455" cy="68" r="16" fill="#2A5C6A"/>
+              <text x="455" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#FFFFFF" font-weight="600">04</text>
+              <text x="455" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1E242B">Manuscript</text>
+              <text x="455" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">LaTeX + BibTeX</text>
+              <text x="455" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#6C747C">Clean PDF build</text>
+
+              <rect x="28" y="162" width="464" height="30" fill="#F3F1EC" stroke="#E4E2DC" stroke-width="1"/>
+              <text x="260" y="181" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#4A525A">Git Version Control  ·  Pinned Environment  ·  Automated Check</text>
+            </svg>
+          </div>
+          <p class="card-caption">Deterministic rebuild chain connecting raw measurement tables directly to journal-formatted figures and typeset drafts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" class="folio-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Section 03 · Palettes &amp; Kits</div>
+        <div>
+          <h2 class="section-title">Colorblind-Safe Palettes &amp; Reusable Templates</h2>
+          <p class="section-sub">Muted earth-and-mineral tones calibrated to hold distinct luminance separation in both screen RGB and grayscale print proofs.</p>
+        </div>
+      </div>
+
+      <article class="card">
+        <div class="card-meta">
+          <span>FIG. 03A · Journal Color System</span>
+          <span class="file-ref">palette/forest-teal-v1.json</span>
+        </div>
+        <h3 class="card-title">Primary Categorical &amp; Neutral Ramp</h3>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#1E4D45;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Forest</div>
+              <div class="swatch-hex">#1E4D45</div>
+              <div class="swatch-role">Primary series</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#2A5C6A;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Slate Teal</div>
+              <div class="swatch-hex">#2A5C6A</div>
+              <div class="swatch-role">Comparison</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#8E4A3E;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Terracotta</div>
+              <div class="swatch-hex">#8E4A3E</div>
+              <div class="swatch-role">Alert / delta</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#B5843F;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Ochre</div>
+              <div class="swatch-hex">#B5843F</div>
+              <div class="swatch-role">Accent band</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#6C7A82;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Cool Slate</div>
+              <div class="swatch-hex">#6C7A82</div>
+              <div class="swatch-role">Baseline</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background:#D9D4C8;"></div>
+            <div class="swatch-info">
+              <div class="swatch-name">Warm Stone</div>
+              <div class="swatch-hex">#D9D4C8</div>
+              <div class="swatch-role">Grid / shade</div>
+            </div>
+          </div>
+        </div>
+        <div class="figure-frame">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 76" width="840" height="76" role="img" aria-labelledby="fig03a-title">
+            <title id="fig03a-title">Grayscale luminance print proof check for the six palette colors</title>
+            <rect x="0" y="0" width="840" height="76" fill="#FCFCFA"/>
+            <text x="12" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#6C747C">GRAYSCALE PRINT CHECK</text>
+            <rect x="12" y="34" width="132" height="24" fill="#3D3D3D"/>
+            <rect x="148" y="34" width="132" height="24" fill="#4E4E4E"/>
+            <rect x="284" y="34" width="132" height="24" fill="#5D5D5D"/>
+            <rect x="420" y="34" width="132" height="24" fill="#8E8E8E"/>
+            <rect x="556" y="34" width="132" height="24" fill="#777777"/>
+            <rect x="692" y="34" width="136" height="24" fill="#D5D5D5"/>
+            <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" fill="#6C747C" text-anchor="middle">
+              <text x="78" y="71">L* 26</text>
+              <text x="214" y="71">L* 36</text>
+              <text x="350" y="71">L* 40</text>
+              <text x="486" y="71">L* 59</text>
+              <text x="622" y="71">L* 50</text>
+              <text x="760" y="71">L* 85</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <div class="grid-3">
+        <div class="kit-card">
+          <div class="kit-ext">Python / Matplotlib</div>
+          <div class="kit-title">Journal Style Sheet</div>
+          <div class="kit-file">journal_forest.mplstyle</div>
+          <p class="kit-body">Top/right spines hidden, outward 3 pt ticks, 8.5 pt sans tick labels, embedded TrueType fonts, and crisp vector PDF export defaults.</p>
+        </div>
+        <div class="kit-card">
+          <div class="kit-ext">LaTeX</div>
+          <div class="kit-title">Monograph Article Kit</div>
+          <div class="kit-file">monograph_notes.tex</div>
+          <p class="kit-body">Clean booktabs tables, decimal-aligned siunitx columns, balanced caption spacing, and microtype kerning without heavy package bloat.</p>
+        </div>
+        <div class="kit-card">
+          <div class="kit-ext">Presentation</div>
+          <div class="kit-title">Widescreen Slide Grid</div>
+          <div class="kit-file">academic_16x9.pptx</div>
+          <p class="kit-body">Swiss 12-column margin grid, paired serif/sans hierarchy, restrained two-tone data slides, and clean running slide folios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="esg" class="folio-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Section 04 · Carbon &amp; ESG Analytics</div>
+        <div>
+          <h2 class="section-title">Public-Data Concept Briefs</h2>
+          <p class="section-sub">Reusable visualization frameworks built for corporate emissions inventories, disclosure assurance reviews, and carbon market tracking.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-meta">
+            <span>FIG. 04A · Benchmark</span>
+            <span class="file-ref">2021–2025</span>
+          </div>
+          <h3 class="card-title">Scope Coverage Matrix</h3>
+          <div class="figure-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" role="img" aria-labelledby="fig04a-title">
+              <title id="fig04a-title">Horizontal bar chart showing Scope 1, Scope 2, and Scope 3 reporting completeness</title>
+              <rect x="0" y="0" width="360" height="210" fill="#FCFCFA"/>
+
+              <line x1="76" y1="30" x2="76" y2="162" stroke="#1E242B" stroke-width="1"/>
+              <line x1="76" y1="162" x2="336" y2="162" stroke="#1E242B" stroke-width="1"/>
+
+              <line x1="141" y1="30" x2="141" y2="162" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="206" y1="30" x2="206" y2="162" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="271" y1="30" x2="271" y2="162" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="336" y1="30" x2="336" y2="162" stroke="#EFECE5" stroke-width="0.9"/>
+
+              <text x="68" y="60" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Scope 1</text>
+              <rect x="76" y="45" width="244" height="20" fill="#1E4D45"/>
+              <text x="314" y="59" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#FFFFFF">94%</text>
+
+              <text x="68" y="102" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Scope 2</text>
+              <rect x="76" y="87" width="228" height="20" fill="#2A5C6A"/>
+              <text x="298" y="101" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#FFFFFF">88%</text>
+
+              <text x="68" y="144" text-anchor="end" font-family="Arial, sans-serif" font-size="10.5" fill="#1E242B">Scope 3</text>
+              <rect x="76" y="129" width="135" height="20" fill="#B5843F"/>
+              <text x="217" y="143" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1E242B">52%</text>
+
+              <g font-family="Arial, sans-serif" font-size="9.5" fill="#4A525A" text-anchor="middle">
+                <text x="76" y="177">0</text>
+                <text x="141" y="177">25</text>
+                <text x="206" y="177">50</text>
+                <text x="271" y="177">75</text>
+                <text x="336" y="177">100</text>
+              </g>
+              <text x="206" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1E242B">Disclosed Indicators (%)</text>
+            </svg>
+          </div>
+          <p class="card-caption">Airport and aviation disclosure layout tracking assurance consistency across Scope 1, Scope 2, and Scope 3.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span>FIG. 04B · Market Timeline</span>
+            <span class="file-ref">2021–2025</span>
+          </div>
+          <h3 class="card-title">Carbon Allowance Price</h3>
+          <div class="figure-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" role="img" aria-labelledby="fig04b-title">
+              <title id="fig04b-title">Line chart showing allowance price trend across compliance cycles from 2021 to 2025</title>
+              <rect x="0" y="0" width="360" height="210" fill="#FCFCFA"/>
+
+              <rect x="114" y="28" width="44" height="134" fill="#F1ECE2"/>
+              <rect x="242" y="28" width="44" height="134" fill="#F1ECE2"/>
+              <text x="136" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6C747C">Cycle 1</text>
+              <text x="264" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#6C747C">Cycle 2</text>
+
+              <line x1="56" y1="28" x2="338" y2="28" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="56" y1="61.5" x2="338" y2="61.5" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="56" y1="95" x2="338" y2="95" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="56" y1="128.5" x2="338" y2="128.5" stroke="#EFECE5" stroke-width="0.9"/>
+
+              <line x1="56" y1="28" x2="56" y2="162" stroke="#1E242B" stroke-width="1"/>
+              <line x1="56" y1="162" x2="338" y2="162" stroke="#1E242B" stroke-width="1"/>
+
+              <g font-family="Arial, sans-serif" font-size="9.5" fill="#4A525A" text-anchor="end">
+                <text x="48" y="31">100</text>
+                <text x="48" y="65">75</text>
+                <text x="48" y="98">50</text>
+                <text x="48" y="132">25</text>
+                <text x="48" y="165">0</text>
+              </g>
+              <text x="22" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1E242B" transform="rotate(-90 22 95)">CNY tCO₂e⁻¹</text>
+
+              <polyline points="56,95 92,92 126,86 162,88 197,81 232,68 268,54 303,48 338,44" fill="none" stroke="#1E4D45" stroke-width="2"/>
+              <line x1="226" y1="28" x2="226" y2="162" stroke="#8E4A3E" stroke-width="1" stroke-dasharray="3,3"/>
+              <text x="222" y="152" text-anchor="end" font-family="Arial, sans-serif" font-size="8.5" fill="#8E4A3E">Relaunch</text>
+
+              <g font-family="Arial, sans-serif" font-size="9.5" fill="#4A525A" text-anchor="middle">
+                <text x="56" y="177">2021</text>
+                <text x="126.5" y="177">2022</text>
+                <text x="197" y="177">2023</text>
+                <text x="267.5" y="177">2024</text>
+                <text x="338" y="177">2025</text>
+              </g>
+              <text x="197" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1E242B">Year</text>
+            </svg>
+          </div>
+          <p class="card-caption">China ETS CEA &amp; CCER event-study template pairing price trajectory with shaded compliance windows.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span>FIG. 04C · Waterfall</span>
+            <span class="file-ref">ktCO₂e yr⁻¹</span>
+          </div>
+          <h3 class="card-title">Abatement Bridge (2021–2025)</h3>
+          <div class="figure-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" role="img" aria-labelledby="fig04c-title">
+              <title id="fig04c-title">GHG inventory abatement waterfall from 2021 baseline to 2025 net emissions</title>
+              <rect x="0" y="0" width="360" height="210" fill="#FCFCFA"/>
+
+              <line x1="56" y1="28" x2="338" y2="28" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="56" y1="61.5" x2="338" y2="61.5" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="56" y1="95" x2="338" y2="95" stroke="#EFECE5" stroke-width="0.9"/>
+              <line x1="56" y1="128.5" x2="338" y2="128.5" stroke="#EFECE5" stroke-width="0.9"/>
+
+              <line x1="56" y1="28" x2="56" y2="162" stroke="#1E242B" stroke-width="1"/>
+              <line x1="56" y1="162" x2="338" y2="162" stroke="#1E242B" stroke-width="1"/>
+
+              <g font-family="Arial, sans-serif" font-size="9.5" fill="#4A525A" text-anchor="end">
+                <text x="48" y="31">200</text>
+                <text x="48" y="65">150</text>
+                <text x="48" y="98">100</text>
+                <text x="48" y="132">50</text>
+                <text x="48" y="165">0</text>
+              </g>
+              <text x="22" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1E242B" transform="rotate(-90 22 95)">ktCO₂e</text>
+
+              <rect x="68" y="41.4" width="36" height="120.6" fill="#6C7A82"/>
+              <text x="86" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#1E242B">180</text>
+
+              <line x1="104" y1="41.4" x2="122" y2="41.4" stroke="#B6B0A4" stroke-width="0.9" stroke-dasharray="2,2"/>
+              <rect x="122" y="41.4" width="36" height="26.8" fill="#1E4D45"/>
+              <text x="140" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#1E4D45">-40</text>
+
+              <line x1="158" y1="68.2" x2="176" y2="68.2" stroke="#B6B0A4" stroke-width="0.9" stroke-dasharray="2,2"/>
+              <rect x="176" y="68.2" width="36" height="14.7" fill="#1E4D45"/>
+              <text x="194" y="63" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#1E4D45">-22</text>
+
+              <line x1="212" y1="82.9" x2="230" y2="82.9" stroke="#B6B0A4" stroke-width="0.9" stroke-dasharray="2,2"/>
+              <rect x="230" y="73.5" width="36" height="9.4" fill="#8E4A3E"/>
+              <text x="248" y="68" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#8E4A3E">+14</text>
+
+              <line x1="266" y1="73.5" x2="284" y2="73.5" stroke="#B6B0A4" stroke-width="0.9" stroke-dasharray="2,2"/>
+              <rect x="284" y="73.5" width="36" height="88.5" fill="#2A5C6A"/>
+              <text x="302" y="68" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" fill="#2A5C6A">132</text>
+
+              <g font-family="Arial, sans-serif" font-size="9" fill="#4A525A" text-anchor="middle">
+                <text x="86" y="177">2021</text>
+                <text x="140" y="177">Scope 2</text>
+                <text x="194" y="177">Fleet</text>
+                <text x="248" y="177">Scope 3</text>
+                <text x="302" y="177">2025</text>
+              </g>
+              <text x="194" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1E242B">Inventory Bridge Step</text>
+            </svg>
+          </div>
+          <p class="card-caption">Mini GHG inventory bridge separating grid decarbonization, fleet shifts, and Scope 3 volume growth.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="footer-name">Bosco Xu</span>
+      <span>Scientific Visualization &amp; Carbon Analytics</span>
+    </div>
+    <div class="footer-contact">
+      Contact: <a href="mailto:yankeetsui7@gmail.com">yankeetsui7@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
